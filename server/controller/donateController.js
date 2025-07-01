@@ -58,8 +58,45 @@ const getRecentDonations = async (req, res) => {
     }
 };
 
+const updateDonationStatus = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { status } = req.body;
+
+        const donation = await donateModel.findByIdAndUpdate(
+            id,
+            { 
+                status,
+                lastEditedAt: new Date()
+            },
+            { new: true }
+        );
+
+        if (!donation) {
+            return res.status(404).json({
+                success: false,
+                message: 'Donation not found'
+            });
+        }
+
+        res.status(200).json({
+            success: true,
+            message: 'Status updated successfully',
+            data: donation
+        });
+    } catch (error) {
+        console.error('Error updating donation status:', error);
+        res.status(500).json({
+            success: false,
+            message: 'Error updating donation status',
+            error: error.message
+        });
+    }
+};
+
 module.exports = {
     donate,
     getDonationRequests,
-    getRecentDonations
+    getRecentDonations,
+    updateDonationStatus
 }

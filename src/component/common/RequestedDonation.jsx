@@ -3,13 +3,14 @@ import axios from 'axios';
 import '../common/css/adminlte.css';
 import "../common/css/adminlte.min.css";
 import { Link } from 'react-router-dom';
-import { FaUser, FaEnvelope, FaPhone, FaMapMarkerAlt, FaCity, FaCalendarAlt, FaImage, FaInfoCircle, FaTshirt, FaClock } from 'react-icons/fa';
+import { FaUser, FaEnvelope, FaPhone, FaMapMarkerAlt, FaCity, FaCalendarAlt, FaImage, FaInfoCircle, FaTshirt, FaClock, FaCheck, FaTimes, FaSpinner, FaTruck, FaUserFriends } from 'react-icons/fa';
 
 const RequestedDonation = () => {
     const [requests, setRequests] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState(null);
     const [selectedImage, setSelectedImage] = useState(null);
+    const [updatingStatus, setUpdatingStatus] = useState(null);
 
     useEffect(() => {
         const fetchRequests = async () => {
@@ -26,6 +27,26 @@ const RequestedDonation = () => {
 
         fetchRequests();
     }, []);
+
+    const handleStatusUpdate = async (id, newStatus) => {
+        try {
+            setUpdatingStatus(id);
+            const response = await axios.patch(`http://localhost:3001/donate/requests/${id}/status`, {
+                status: newStatus
+            });
+
+            if (response.data.success) {
+                setRequests(requests.map(request => 
+                    request._id === id ? { ...request, status: newStatus } : request
+                ));
+            }
+        } catch (error) {
+            console.error('Error updating status:', error);
+            setError('Failed to update status');
+        } finally {
+            setUpdatingStatus(null);
+        }
+    };
 
     // Image Modal
     const ImageModal = ({ imageUrl, onClose }) => {
@@ -109,9 +130,19 @@ const RequestedDonation = () => {
                                         <FaUser className="me-2" />
                                         {request.name}
                                     </h5>
-                                    <span className="badge bg-primary">
-                                        {new Date(request.createdAt).toLocaleDateString()}
-                                    </span>
+                                    <div className="d-flex align-items-center gap-2">
+                                        <span className={`badge ${
+                                            request.status === 'Pending' ? 'bg-warning' :
+                                            request.status === 'Approved' ? 'bg-success' :
+                                            request.status === 'Rejected' ? 'bg-danger' :
+                                            'bg-info'
+                                        }`}>
+                                            {request.status}
+                                        </span>
+                                        <span className="badge bg-secondary">
+                                            {new Date(request.createdAt).toLocaleDateString()}
+                                        </span>
+                                    </div>
                                 </div>
                             </div>
                             <div className="card-body ">
@@ -199,6 +230,85 @@ const RequestedDonation = () => {
                                         </div>
                                     </div>
                                 )}
+
+                                <div className="mt-3 pt-3 border-top">
+                                    <div className="d-flex justify-content-between align-items-center">
+                                        <div className="d-flex flex-wrap gap-2">
+                                            {/* Initial Status */}
+                                            <button
+                                                className={`btn btn-sm ${request.status === 'Pending' ? 'btn-warning' : 'btn-outline-warning'}`}
+                                                onClick={() => handleStatusUpdate(request._id, 'Pending')}
+                                                disabled={updatingStatus === request._id || request.status === 'Pending'}
+                                            >
+                                                {updatingStatus === request._id ? (
+                                                    <FaSpinner className="fa-spin" />
+                                                ) : (
+                                                    <FaClock />
+                                                )}
+                                                Pending
+                                            </button>
+
+                                            {/* Approval Status */}
+                                            <button
+                                                className={`btn btn-sm ${request.status === 'Approved' ? 'btn-success' : 'btn-outline-success'}`}
+                                                onClick={() => handleStatusUpdate(request._id, 'Approved')}
+                                                disabled={updatingStatus === request._id || request.status === 'Approved'}
+                                            >
+                                                {updatingStatus === request._id ? (
+                                                    <FaSpinner className="fa-spin" />
+                                                ) : (
+                                                    <FaCheck />
+                                                )}
+                                                Approve
+                                            </button>
+
+                                            {/* Pickup Options */}
+                                            <div className="btn-group">
+                                                <button
+                                                    className={`btn btn-sm ${request.status === 'Logistics Pickup' ? 'btn-primary' : 'btn-outline-primary'}`}
+                                                    onClick={() => handleStatusUpdate(request._id, 'Logistics Pickup')}
+                                                    disabled={updatingStatus === request._id || request.status === 'Logistics Pickup'}
+                                                >
+                                                    {updatingStatus === request._id ? (
+                                                        <FaSpinner className="fa-spin" />
+                                                    ) : (
+                                                        <FaTruck />
+                                                    )}
+                                                    Logistics Pickup
+                                                </button>
+                                               
+                                            </div>
+
+                                            {/* Completed Status */}
+                                            <button
+                                                className={`btn btn-sm ${request.status === 'Completed' ? 'btn-success' : 'btn-outline-success'}`}
+                                                onClick={() => handleStatusUpdate(request._id, 'Completed')}
+                                                disabled={updatingStatus === request._id || request.status === 'Completed'}
+                                            >
+                                                {updatingStatus === request._id ? (
+                                                    <FaSpinner className="fa-spin" />
+                                                ) : (
+                                                    <FaCheck />
+                                                )}
+                                                Completed
+                                            </button>
+
+                                            {/* Reject Status */}
+                                            <button
+                                                className={`btn btn-sm ${request.status === 'Rejected' ? 'btn-danger' : 'btn-outline-danger'}`}
+                                                onClick={() => handleStatusUpdate(request._id, 'Rejected')}
+                                                disabled={updatingStatus === request._id || request.status === 'Rejected'}
+                                            >
+                                                {updatingStatus === request._id ? (
+                                                    <FaSpinner className="fa-spin" />
+                                                ) : (
+                                                    <FaTimes />
+                                                )}
+                                                Reject
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>

@@ -19,4 +19,7 @@ routes.post('/adddonate',upload, donateController.donate);
 // Route for getting all donation requests
 routes.get('/requests', donateController.getDonationRequests);
 
+// Route for updating donation status
+routes.patch('/requests/:id/status', donateController.updateDonationStatus);
+
 module.exports = routes;

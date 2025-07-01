@@ -128,10 +128,10 @@ export const VolunteerDashboard = () => {
                       <FaHandHoldingHeart className="me-2" />
                       Our NGO Request
                     </Link>
-                    <Link to="/Requestdonate" className="btn btn-info">
+                    {/* <Link to="/Requestdonate" className="btn btn-info">
                       <FaGratipay className="me-2" />
                       Request Donation
-                    </Link>
+                    </Link> */}
                   </div>
                 </div>
               </div>

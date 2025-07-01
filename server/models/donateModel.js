@@ -79,11 +79,16 @@ const donateSchema = new Schema({
     status: {
         type: String,
         default: 'Pending',
-        enum: ['Pending', 'Approved', 'Rejected']
+        enum: ['Pending', 'Approved', 'Rejected', 'Logistics Pickup', 'Volunteer Pickup', 'Completed']
     },
-    
-   
-    
+    lastEditedBy: {
+        type: String,
+        default: 'System'
+    },
+    lastEditedAt: {
+        type: Date,
+        default: Date.now
+    }
 }, {timestamps: true});
 
 module.exports = mongoose.model('donate', donateSchema);

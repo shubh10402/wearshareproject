@@ -4,7 +4,7 @@ import '../common/css/adminlte.css';
 import "../common/css/adminlte.min.css";
 import AOS from 'aos';
 import 'aos/dist/aos.css';
-import { FaFacebook,FaInstagram,FaEnvelope,FaPhone,FaHome,FaHandHoldingHeart,FaTshirt, FaHandsHelping, FaTruck, FaClipboardList, FaCamera, FaCalendarAlt, FaCheckCircle } from 'react-icons/fa';
+import { FaFacebook,FaInstagram,FaEnvelope,FaPhone,FaHome,FaHandHoldingHeart,FaTshirt, FaHandsHelping, FaTruck, FaClipboardList, FaCamera, FaCalendarAlt, FaCheckCircle, FaInfo } from 'react-icons/fa';
 import heroImage from '../../images/image1.jpg';
 
 const Home = () => {
@@ -146,6 +146,10 @@ const Home = () => {
                                 <li><Link to="/NGORequest" className="text-muted">
                                 <FaTshirt  className="me-2" />
                                 NGO Request</Link></li>
+                                <li><Link to="/about" className="text-muted">
+                                <FaInfo  className="me-2" />
+                                About Us</Link></li>
+                               
                             </ul>
                         </div>
                         <div className="col-md-4 mb-3" data-aos="fade-left" data-aos-delay="300">

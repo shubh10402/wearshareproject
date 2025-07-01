@@ -92,7 +92,7 @@ function App() {    //App function
             <Routes>
                   <Route path='/about' element={<AboutUs />} />
             </Routes>
-       
+            
        </div>
 
         
